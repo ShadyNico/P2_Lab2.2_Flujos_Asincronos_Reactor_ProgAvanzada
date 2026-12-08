@@ -28,5 +28,14 @@
 - Ocurrió (main temporal `PruebaFase3`, salida en `main-fase3.txt`):
   - `escenario=PRUEBA | evento=SUSCRIPCION         | id=-       | t=    0 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase3.main()`
   - `escenario=PRUEBA | evento=DATO_EMITIDO        | id=INC-001 | t=    3 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase3.main() | detalle=INC-001 - ABIERTA`
+- En la captura la segunda línea marcó t=3 ms y en la ejecución guardada en el archivo t=0 ms: el tiempo nunca disminuye, pero depende de la carga de la JVM.
 - Decisión: rellené evento (19), id (7) y t (5) con ancho fijo para que las columnas queden alineadas al comparar trazas. El reloj es el `Scheduler` y no `System.currentTimeMillis()`, para que en las pruebas con tiempo virtual t avance con `thenAwait`.
 - Eliminé el main temporal al terminar.
+
+## Fase 4. Consulta simulada con Mono.delay (2026-12-08 18:00)
+
+- ¿Por qué `buscar(id)` va dentro de `flatMap` y no antes de `Mono.delay`? Si se llamara antes, la búsqueda (y un posible `Mono.error`) se armaría al invocar `consultar(id)`, sin suscripción y sin esperar. Dentro de `flatMap` se ejecuta solo cuando llega el tick de la demora, así que el dato o el error aparecen 200 ms después de suscribirse.
+- Predicción: sin suscribirse, 0 líneas. Con suscripción: INICIO_CONSULTA en el hilo principal y la incidencia unos 200 ms después en `parallel-N`. En FALLO_INC_002, el error también después de ~200 ms.
+- Ocurrió (`main-fase4.txt`): 0 líneas sin suscripción. INICIO_CONSULTA de INC-001 en `PruebaFase4.main()` con t=60 ms y la incidencia en `parallel-1` con t=273 ms (213 ms después del inicio). En modo fallo, INICIO en t=1 ms y `IllegalStateException: Consulta fallida: INC-002` en `parallel-2` con t=220 ms.
+- Diferencia: los 60 ms iniciales del primer caso no son demora del servicio; la traza se creó antes de cargar las clases de Reactor por primera vez. Lo que importa es la diferencia INICIO→dato (≈200 ms).
+- Eliminé el main temporal.
