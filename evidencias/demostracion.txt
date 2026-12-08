@@ -1,0 +1,22 @@
+Mono definido; todavía no hay suscripción
+onSubscribe en ec.edu.espe.pa.reactivo.Demostracion.main()
+main sigue libre mientras corre la demora
+onNext 10
+onNext 20
+onError falla en 3
+Recibido: hola desde parallel-1
+--- a) doOnCancel ANTES de take(1)
+A
+cancelación observada
+--- b) doOnCancel DESPUÉS de take(1)
+A
+--- c) doOnCancel ANTES de take(3)
+A
+B
+C
+cancelación observada con take(3)
+--- d) doOnCancel ANTES de take(4)
+A
+B
+C
+la fuente completó sola
