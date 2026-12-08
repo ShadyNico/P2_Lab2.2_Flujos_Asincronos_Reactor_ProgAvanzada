@@ -1,5 +1,0 @@
-Líneas registradas sin suscribirse: 0
-escenario=NORMAL | evento=INICIO_CONSULTA     | id=INC-001 | t=   60 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase4.main()
-escenario=NORMAL | evento=RECIBIDA            | id=INC-001 | t=  273 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
-escenario=FALLO | evento=INICIO_CONSULTA     | id=INC-002 | t=    1 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase4.main()
-escenario=FALLO | evento=ERROR               | id=INC-002 | t=  220 ms | hilo=parallel-2 | detalle=IllegalStateException: Consulta fallida: INC-002

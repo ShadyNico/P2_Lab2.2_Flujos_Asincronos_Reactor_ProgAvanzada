@@ -7,7 +7,7 @@ Laboratorio 2.2: Flujos asíncronos con Project Reactor. Mono y Flux.
 | Asignatura | Programación Avanzada — NRC 32808 — período 202651 |
 | Estudiante | Reyes Zambrano Shadya Nicole |
 | Fecha | 2026-12-08 |
-| Repositorio | (completar con la URL del repositorio en GitHub) |
+| Repositorio | https://github.com/ShadyNico/P2_Lab2.2_Flujos_Asincronos_Reactor_ProgAvanzada.git|
 
 ## Requisitos y comandos
 

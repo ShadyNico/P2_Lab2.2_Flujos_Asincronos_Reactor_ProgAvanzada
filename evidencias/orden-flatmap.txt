@@ -1,8 +1,0 @@
-escenario=FLATMAP | evento=SUSCRIPCION         | id=-       | t=   56 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase5.main()
-escenario=FLATMAP | evento=INICIO_CONSULTA     | id=INC-001 | t=   59 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase5.main()
-escenario=FLATMAP | evento=INICIO_CONSULTA     | id=INC-002 | t=   62 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase5.main()
-escenario=FLATMAP | evento=INICIO_CONSULTA     | id=INC-003 | t=   62 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase5.main()
-escenario=FLATMAP | evento=DATO_EMITIDO        | id=INC-002 | t=  266 ms | hilo=parallel-2 | detalle=INC-002 - EN_PROCESO
-escenario=FLATMAP | evento=DATO_EMITIDO        | id=INC-001 | t=  266 ms | hilo=parallel-2 | detalle=INC-001 - ABIERTA
-escenario=FLATMAP | evento=DATO_EMITIDO        | id=INC-003 | t=  266 ms | hilo=parallel-2 | detalle=INC-003 - CERRADA
-escenario=FLATMAP | evento=FINALIZACION        | id=-       | t=  266 ms | hilo=parallel-2
