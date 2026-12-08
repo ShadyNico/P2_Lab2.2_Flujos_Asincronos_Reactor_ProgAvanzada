@@ -39,3 +39,11 @@
 - Ocurrió (`main-fase4.txt`): 0 líneas sin suscripción. INICIO_CONSULTA de INC-001 en `PruebaFase4.main()` con t=60 ms y la incidencia en `parallel-1` con t=273 ms (213 ms después del inicio). En modo fallo, INICIO en t=1 ms y `IllegalStateException: Consulta fallida: INC-002` en `parallel-2` con t=220 ms.
 - Diferencia: los 60 ms iniciales del primer caso no son demora del servicio; la traza se creó antes de cargar las clases de Reactor por primera vez. Lo que importa es la diferencia INICIO→dato (≈200 ms).
 - Eliminé el main temporal.
+
+## Fase 5. Flujo de resúmenes con concatMap (2026-12-08 18:01)
+
+- Paso 5.2, qué espero de cada observador: `doOnSubscribe` → SUSCRIPCION una sola vez al encender el flujo, en el hilo principal; `doOnNext` → DATO_EMITIDO por cada línea, en el hilo `parallel-N` donde terminó la demora; `doOnComplete` → FINALIZACION después del último dato; `doOnError` → ERROR solo en modo fallo; `doOnCancel` → CANCELACION solo si el consumidor corta la demanda.
+- Predicción concatMap: INICIO INC-001 ≈0 ms, DATO INC-001 ≈200 ms seguido de INICIO INC-002, DATO INC-002 ≈400 ms, DATO INC-003 ≈600 ms y FINALIZACION.
+- Ocurrió con concatMap (`orden-concatmap.txt`): INICIO INC-001 t=58 ms; DATO INC-001 t=263 ms e INICIO INC-002 en el mismo instante e hilo (`parallel-1`); DATO INC-002 t=473 ms; DATO INC-003 t=678 ms; FINALIZACION t=678 ms. Saltos de ≈205-210 ms entre datos, ≈620 ms en total.
+- Ocurrió con flatMap (`orden-flatmap.txt`): los tres INICIO_CONSULTA entre t=59 y 62 ms en el hilo principal; los tres datos a t=266 ms y en el orden INC-002, INC-001, INC-003. El orden de salida no está garantizado y el total bajó a ≈266 ms.
+- Conclusión: concatMap no se suscribe al siguiente Mono hasta que el anterior completa, por eso cada INICIO aparece justo después del DATO anterior y en el mismo hilo. Restauré concatMap y eliminé el main temporal.
