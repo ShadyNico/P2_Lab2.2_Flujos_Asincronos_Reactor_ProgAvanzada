@@ -67,3 +67,8 @@
   - Sin `doOnCancel`: falló solo `cancelacionTrasLaPrimeraLinea...` por la aserción "doOnCancel debe registrar CANCELACION". `assertWasCancelled()` seguía pasando, porque la sonda envuelve el flujo por fuera y ve la cancelación aunque falte el observador interno; por eso agregué la comprobación sobre la traza.
   - Demora de 100 ms: fallaron las 2 pruebas temporales de `ServicioIncidenciasTest` (usan 199 ms fijos). Las de `FlujoResumenesTest` siguieron pasando porque calculan sus esperas a partir de `ServicioIncidencias.DEMORA`; detectan el orden, no el valor absoluto de la demora.
 - Paso 7.6, mutación concatMap → flatMap: 3 fallos en `FlujoResumenesTest`: éxito ("Unexpected completion during a no-event expectation"), cancelación ("No debe iniciarse la consulta de INC-002") y error ("Unexpected error during a no-event expectation"). Restauré concatMap y volvieron a pasar las 7.
+
+## Fase 8. Evidencias y README (2026-12-08 18:08)
+
+- Organicé `evidencias/` (trazas, salidas de los main temporales, `mvn-test.txt`, `mutaciones/`, `capturas/`) y escribí el README con comandos, análisis, preguntas y el registro de uso de IA.
+- Pendiente antes de entregar: completar la URL del repositorio en el README y generar el ZIP `LAB22_Reyes_Shadya.zip` sin `target/`.
