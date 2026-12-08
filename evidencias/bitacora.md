@@ -47,3 +47,12 @@
 - Ocurrió con concatMap (`orden-concatmap.txt`): INICIO INC-001 t=58 ms; DATO INC-001 t=263 ms e INICIO INC-002 en el mismo instante e hilo (`parallel-1`); DATO INC-002 t=473 ms; DATO INC-003 t=678 ms; FINALIZACION t=678 ms. Saltos de ≈205-210 ms entre datos, ≈620 ms en total.
 - Ocurrió con flatMap (`orden-flatmap.txt`): los tres INICIO_CONSULTA entre t=59 y 62 ms en el hilo principal; los tres datos a t=266 ms y en el orden INC-002, INC-001, INC-003. El orden de salida no está garantizado y el total bajó a ≈266 ms.
 - Conclusión: concatMap no se suscribe al siguiente Mono hasta que el anterior completa, por eso cada INICIO aparece justo después del DATO anterior y en el mismo hilo. Restauré concatMap y eliminé el main temporal.
+
+## Fase 6. Escenarios con trazas (2026-12-08 18:03)
+
+- Predicción ERROR: SUSCRIPCION, INICIO INC-001, MAIN_LIBRE, DATO y RECIBE INC-001 (~200 ms), INICIO INC-002, ERROR y CONSUMIDOR_ERROR (~400 ms). No deberían aparecer INC-003 ni FINALIZACION.
+- Predicción CANCELACION: igual hasta RECIBE INC-001; luego CANCELACION y CONSUMIDOR_CANCELA en el mismo hilo; nada más hasta FIN_OBSERVACION (~800 ms). No deberían aparecer INICIO INC-002 ni FINALIZACION.
+- Ocurrió: ambas predicciones se cumplieron (`traza-error.txt`, `traza-cancelacion.txt`). En éxito, datos a 265/469/677 ms y FINALIZACION + CONSUMIDOR_COMPLETA a 677 ms.
+- ¿Por qué en la cancelación no aparece INICIO_CONSULTA de INC-002? `cancel()` se ejecuta dentro de `hookOnNext` de INC-001, mientras concatMap todavía no ha pedido la siguiente consulta; la cancelación sube, concatMap cancela la fuente de ids y ya no se suscribe a `consultar("INC-002")`. No hay FINALIZACION porque cancelar no es completar: la fuente nunca envía onComplete.
+- ¿Por qué CANCELACION antes que CONSUMIDOR_CANCELA? `BaseSubscriber.cancel()` primero cancela la suscripción (la señal recorre los operadores aguas arriba, donde está doOnCancel) y luego invoca `hookOnCancel`.
+- MAIN_LIBRE aparece en t≈60 ms, antes del primer dato: `subscribe` devolvió el control a main de inmediato.

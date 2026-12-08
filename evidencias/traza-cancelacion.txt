@@ -1,0 +1,13 @@
+escenario=CANCELACION | evento=SUSCRIPCION         | id=-       | t=   56 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=CANCELACION | evento=INICIO_CONSULTA     | id=INC-001 | t=   60 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=CANCELACION | evento=MAIN_LIBRE          | id=-       | t=   60 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=CANCELACION | evento=DATO_EMITIDO        | id=INC-001 | t=  270 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=CANCELACION | evento=CONSUMIDOR_RECIBE   | id=INC-001 | t=  270 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=CANCELACION | evento=CANCELACION         | id=-       | t=  270 ms | hilo=parallel-1
+escenario=CANCELACION | evento=CONSUMIDOR_CANCELA  | id=-       | t=  270 ms | hilo=parallel-1
+escenario=CANCELACION | evento=FIN_OBSERVACION     | id=-       | t=  885 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+
+# Líneas clave:
+# - CONSUMIDOR_RECIBE INC-001 seguido de CANCELACION (t=270 ms, parallel-1): cancel() en hookOnNext sube hasta doOnCancel dentro de resumenes().
+# - CANCELACION se registra antes que CONSUMIDOR_CANCELA: la señal pasa primero por el operador aguas arriba y después el BaseSubscriber ejecuta hookOnCancel.
+# - FIN_OBSERVACION (t=885 ms) sin líneas intermedias: no hubo INICIO_CONSULTA de INC-002, ni FINALIZACION, ni ERROR.

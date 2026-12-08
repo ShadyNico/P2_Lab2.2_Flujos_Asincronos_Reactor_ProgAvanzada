@@ -1,0 +1,13 @@
+escenario=ERROR | evento=SUSCRIPCION         | id=-       | t=   44 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=ERROR | evento=INICIO_CONSULTA     | id=INC-001 | t=   54 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=ERROR | evento=MAIN_LIBRE          | id=-       | t=   59 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=ERROR | evento=DATO_EMITIDO        | id=INC-001 | t=  274 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=ERROR | evento=CONSUMIDOR_RECIBE   | id=INC-001 | t=  274 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=ERROR | evento=INICIO_CONSULTA     | id=INC-002 | t=  274 ms | hilo=parallel-1
+escenario=ERROR | evento=ERROR               | id=-       | t=  481 ms | hilo=parallel-2 | detalle=IllegalStateException: Consulta fallida: INC-002
+escenario=ERROR | evento=CONSUMIDOR_ERROR    | id=-       | t=  481 ms | hilo=parallel-2 | detalle=Consulta fallida: INC-002
+
+# Líneas clave:
+# - CONSUMIDOR_RECIBE INC-001 (t=274 ms): el dato previo al fallo sí llega.
+# - ERROR (t=481 ms, parallel-2) "IllegalStateException: Consulta fallida: INC-002": el fallo llega después de los 200 ms de demora de INC-002.
+# - No hay INICIO_CONSULTA ni DATO_EMITIDO de INC-003 ni FINALIZACION: onError es terminal y concatMap no se suscribe a la siguiente consulta.
