@@ -56,3 +56,14 @@
 - ¿Por qué en la cancelación no aparece INICIO_CONSULTA de INC-002? `cancel()` se ejecuta dentro de `hookOnNext` de INC-001, mientras concatMap todavía no ha pedido la siguiente consulta; la cancelación sube, concatMap cancela la fuente de ids y ya no se suscribe a `consultar("INC-002")`. No hay FINALIZACION porque cancelar no es completar: la fuente nunca envía onComplete.
 - ¿Por qué CANCELACION antes que CONSUMIDOR_CANCELA? `BaseSubscriber.cancel()` primero cancela la suscripción (la señal recorre los operadores aguas arriba, donde está doOnCancel) y luego invoca `hookOnCancel`.
 - MAIN_LIBRE aparece en t≈60 ms, antes del primer dato: `subscribe` devolvió el control a main de inmediato.
+
+## Fase 7. Pruebas con StepVerifier (2026-12-08 18:04)
+
+- Paso 7.1: cada `expectNoEvent(199 ms)` comprueba que durante la demora de una consulta no llega ningún dato ni señal terminal; el `thenAwait(1 ms)` siguiente completa los 200 ms y entonces sí debe llegar la línea. Si INC-002 empezara antes de tiempo (junto con INC-001), su dato llegaría a los 200 ms y el segundo `expectNoEvent` fallaría.
+- Pasos 7.2-7.4: completé error (`expectErrorSatisfies` con tipo y mensaje exacto + traza sin INC-003), cancelación (`thenCancel`, `PublisherProbe.assertWasSubscribed/assertWasCancelled`, traza con CANCELACION y sin INICIO_CONSULTA de INC-002) y las tres pruebas del servicio.
+- Resultado: `Tests run: 7, Failures: 0, Errors: 0` (`mvn-test.txt`). Con tiempo virtual, la traza de prueba marcó exactamente t=200 y t=400 ms y el hilo `main`.
+- Paso 7.5, mutaciones (una a la vez, restauradas con `git checkout`):
+  - Mensaje "Consulta con error": fallaron `errorEnInc002...` (expected `Consulta fallida: INC-002`) y `enModoDePruebaInc002...` (predicate failed). 2 fallos.
+  - Sin `doOnCancel`: falló solo `cancelacionTrasLaPrimeraLinea...` por la aserción "doOnCancel debe registrar CANCELACION". `assertWasCancelled()` seguía pasando, porque la sonda envuelve el flujo por fuera y ve la cancelación aunque falte el observador interno; por eso agregué la comprobación sobre la traza.
+  - Demora de 100 ms: fallaron las 2 pruebas temporales de `ServicioIncidenciasTest` (usan 199 ms fijos). Las de `FlujoResumenesTest` siguieron pasando porque calculan sus esperas a partir de `ServicioIncidencias.DEMORA`; detectan el orden, no el valor absoluto de la demora.
+- Paso 7.6, mutación concatMap → flatMap: 3 fallos en `FlujoResumenesTest`: éxito ("Unexpected completion during a no-event expectation"), cancelación ("No debe iniciarse la consulta de INC-002") y error ("Unexpected error during a no-event expectation"). Restauré concatMap y volvieron a pasar las 7.

@@ -1,0 +1,155 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< ec.edu.espe.pa:lab22-reactor-reyes >-----------------
+[INFO] Building lab22-reactor-reyes 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ lab22-reactor-reyes ---
+[INFO] skip non existing resourceDirectory C:\Users\cs023\OneDrive\Escritorio\U7\Progra Avanzada\U2\Lab2\lab22-reactor-reyes\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ lab22-reactor-reyes ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ lab22-reactor-reyes ---
+[INFO] skip non existing resourceDirectory C:\Users\cs023\OneDrive\Escritorio\U7\Progra Avanzada\U2\Lab2\lab22-reactor-reyes\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ lab22-reactor-reyes ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ lab22-reactor-reyes ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ec.edu.espe.pa.reactivo.FlujoResumenesTest
+escenario=CANCELACION | evento=SUSCRIPCION         | id=-       | t=    0 ms | hilo=main
+escenario=CANCELACION | evento=INICIO_CONSULTA     | id=INC-001 | t=    0 ms | hilo=main
+escenario=CANCELACION | evento=DATO_EMITIDO        | id=INC-001 | t=  200 ms | hilo=main | detalle=INC-001 - ABIERTA
+escenario=CANCELACION | evento=CANCELACION         | id=-       | t=  200 ms | hilo=main
+escenario=ERROR | evento=SUSCRIPCION         | id=-       | t=    0 ms | hilo=main
+escenario=ERROR | evento=INICIO_CONSULTA     | id=INC-001 | t=    0 ms | hilo=main
+escenario=ERROR | evento=DATO_EMITIDO        | id=INC-001 | t=  200 ms | hilo=main | detalle=INC-001 - ABIERTA
+escenario=ERROR | evento=INICIO_CONSULTA     | id=INC-002 | t=  200 ms | hilo=main
+escenario=ERROR | evento=ERROR               | id=-       | t=  400 ms | hilo=main | detalle=IllegalStateException: Consulta con error: INC-002
+escenario=EXITO | evento=SUSCRIPCION         | id=-       | t=    0 ms | hilo=main
+escenario=EXITO | evento=INICIO_CONSULTA     | id=INC-001 | t=    0 ms | hilo=main
+escenario=EXITO | evento=DATO_EMITIDO        | id=INC-001 | t=  200 ms | hilo=main | detalle=INC-001 - ABIERTA
+escenario=EXITO | evento=INICIO_CONSULTA     | id=INC-002 | t=  200 ms | hilo=main
+escenario=EXITO | evento=DATO_EMITIDO        | id=INC-002 | t=  400 ms | hilo=main | detalle=INC-002 - EN_PROCESO
+escenario=EXITO | evento=INICIO_CONSULTA     | id=INC-003 | t=  400 ms | hilo=main
+escenario=EXITO | evento=DATO_EMITIDO        | id=INC-003 | t=  600 ms | hilo=main | detalle=INC-003 - CERRADA
+escenario=EXITO | evento=FINALIZACION        | id=-       | t=  600 ms | hilo=main
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.208 s <<< FAILURE! -- in ec.edu.espe.pa.reactivo.FlujoResumenesTest
+[ERROR] ec.edu.espe.pa.reactivo.FlujoResumenesTest.errorEnInc002SePropagaYNoSeEmiteInc003 -- Time elapsed: 0.017 s <<< FAILURE!
+java.lang.AssertionError: expectation "expectErrorSatisfies" failed (assertion failed on exception <java.lang.IllegalStateException: Consulta con error: INC-002>: expected: <Consulta fallida: INC-002> but was: <Consulta con error: INC-002>)
+	at reactor.test.MessageFormatter.assertionError(MessageFormatter.java:115)
+	at reactor.test.MessageFormatter.failPrefix(MessageFormatter.java:104)
+	at reactor.test.MessageFormatter.fail(MessageFormatter.java:73)
+	at reactor.test.MessageFormatter.failOptional(MessageFormatter.java:88)
+	at reactor.test.DefaultStepVerifierBuilder.lambda$consumeErrorWith$0(DefaultStepVerifierBuilder.java:254)
+	at reactor.test.DefaultStepVerifierBuilder$SignalEvent.test(DefaultStepVerifierBuilder.java:2339)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.onSignal(DefaultStepVerifierBuilder.java:1554)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.onExpectation(DefaultStepVerifierBuilder.java:1501)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.onError(DefaultStepVerifierBuilder.java:1151)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:225)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:225)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:225)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:225)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:225)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onError(FluxMap.java:134)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.maybeOnError(FluxConcatMapNoPrefetch.java:326)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.innerError(FluxConcatMapNoPrefetch.java:297)
+	at reactor.core.publisher.FluxConcatMap$ConcatMapInner.onError(FluxConcatMap.java:880)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onError(FluxPeekFuseable.java:235)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:149)
+	at reactor.core.publisher.MonoDelay$MonoDelayRunnable.propagateDelay(MonoDelay.java:269)
+	at reactor.core.publisher.MonoDelay$MonoDelayRunnable.run(MonoDelay.java:284)
+	at reactor.test.scheduler.VirtualTimeScheduler.drain(VirtualTimeScheduler.java:405)
+	at reactor.test.scheduler.VirtualTimeScheduler.advanceTime(VirtualTimeScheduler.java:379)
+	at reactor.test.scheduler.VirtualTimeScheduler.advanceTimeBy(VirtualTimeScheduler.java:284)
+	at reactor.test.DefaultStepVerifierBuilder.virtualOrRealWait(DefaultStepVerifierBuilder.java:2448)
+	at reactor.test.DefaultStepVerifierBuilder$WaitEvent.run(DefaultStepVerifierBuilder.java:2504)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.waitTaskEvent(DefaultStepVerifierBuilder.java:1727)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.pollTaskEventOrComplete(DefaultStepVerifierBuilder.java:1748)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.verify(DefaultStepVerifierBuilder.java:1320)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultStepVerifier.verify(DefaultStepVerifierBuilder.java:845)
+	at ec.edu.espe.pa.reactivo.FlujoResumenesTest.errorEnInc002SePropagaYNoSeEmiteInc003(FlujoResumenesTest.java:66)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: java.lang.IllegalStateException: Consulta con error: INC-002
+		at ec.edu.espe.pa.reactivo.servicio.ServicioIncidencias.buscar(ServicioIncidencias.java:40)
+		at ec.edu.espe.pa.reactivo.servicio.ServicioIncidencias.lambda$consultar$0(ServicioIncidencias.java:34)
+		at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:132)
+		... 15 more
+
+[INFO] Running ec.edu.espe.pa.reactivo.ReactorDisponibleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in ec.edu.espe.pa.reactivo.ReactorDisponibleTest
+[INFO] Running ec.edu.espe.pa.reactivo.ServicioIncidenciasTest
+escenario=SERVICIO | evento=INICIO_CONSULTA     | id=INC-002 | t=    0 ms | hilo=main
+escenario=SERVICIO | evento=INICIO_CONSULTA     | id=INC-001 | t=    0 ms | hilo=main
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.024 s <<< FAILURE! -- in ec.edu.espe.pa.reactivo.ServicioIncidenciasTest
+[ERROR] ec.edu.espe.pa.reactivo.ServicioIncidenciasTest.enModoDePruebaInc002FallaDespuesDeSuDemora -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: expectation "expectErrorMatches" failed (predicate failed on exception: java.lang.IllegalStateException: Consulta con error: INC-002)
+	at reactor.test.MessageFormatter.assertionError(MessageFormatter.java:115)
+	at reactor.test.MessageFormatter.failPrefix(MessageFormatter.java:104)
+	at reactor.test.MessageFormatter.fail(MessageFormatter.java:73)
+	at reactor.test.MessageFormatter.failOptional(MessageFormatter.java:88)
+	at reactor.test.DefaultStepVerifierBuilder.lambda$expectErrorMatches$0(DefaultStepVerifierBuilder.java:427)
+	at reactor.test.DefaultStepVerifierBuilder$SignalEvent.test(DefaultStepVerifierBuilder.java:2339)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.onSignal(DefaultStepVerifierBuilder.java:1554)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.onExpectation(DefaultStepVerifierBuilder.java:1501)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.onError(DefaultStepVerifierBuilder.java:1151)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onError(FluxPeekFuseable.java:235)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:149)
+	at reactor.core.publisher.MonoDelay$MonoDelayRunnable.propagateDelay(MonoDelay.java:269)
+	at reactor.core.publisher.MonoDelay$MonoDelayRunnable.run(MonoDelay.java:284)
+	at reactor.test.scheduler.VirtualTimeScheduler.drain(VirtualTimeScheduler.java:405)
+	at reactor.test.scheduler.VirtualTimeScheduler.advanceTime(VirtualTimeScheduler.java:379)
+	at reactor.test.scheduler.VirtualTimeScheduler.advanceTimeBy(VirtualTimeScheduler.java:284)
+	at reactor.test.DefaultStepVerifierBuilder.virtualOrRealWait(DefaultStepVerifierBuilder.java:2448)
+	at reactor.test.DefaultStepVerifierBuilder$WaitEvent.run(DefaultStepVerifierBuilder.java:2504)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.waitTaskEvent(DefaultStepVerifierBuilder.java:1727)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.pollTaskEventOrComplete(DefaultStepVerifierBuilder.java:1748)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultVerifySubscriber.verify(DefaultStepVerifierBuilder.java:1320)
+	at reactor.test.DefaultStepVerifierBuilder$DefaultStepVerifier.verify(DefaultStepVerifierBuilder.java:845)
+	at ec.edu.espe.pa.reactivo.ServicioIncidenciasTest.enModoDePruebaInc002FallaDespuesDeSuDemora(ServicioIncidenciasTest.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: java.lang.IllegalStateException: Consulta con error: INC-002
+		at ec.edu.espe.pa.reactivo.servicio.ServicioIncidencias.buscar(ServicioIncidencias.java:40)
+		at ec.edu.espe.pa.reactivo.servicio.ServicioIncidencias.lambda$consultar$0(ServicioIncidencias.java:34)
+		at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:132)
+		... 15 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   FlujoResumenesTest.errorEnInc002SePropagaYNoSeEmiteInc003:66 expectation "expectErrorSatisfies" failed (assertion failed on exception <java.lang.IllegalStateException: Consulta con error: INC-002>: expected: <Consulta fallida: INC-002> but was: <Consulta con error: INC-002>)
+[ERROR]   ServicioIncidenciasTest.enModoDePruebaInc002FallaDespuesDeSuDemora:43 expectation "expectErrorMatches" failed (predicate failed on exception: java.lang.IllegalStateException: Consulta con error: INC-002)
+[INFO] 
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.580 s
+[INFO] Finished at: 2026-12-08T18:05:49-05:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project lab22-reactor-reyes: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\cs023\OneDrive\Escritorio\U7\Progra Avanzada\U2\Lab2\lab22-reactor-reyes\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
