@@ -1,0 +1,5 @@
+INC-002 - EN_PROCESO
+Estado nulo rechazado: El estado es obligatorio
+Id nulo rechazado: El id es obligatorio
+escenario=PRUEBA | evento=SUSCRIPCION         | id=-       | t=    0 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase3.main()
+escenario=PRUEBA | evento=DATO_EMITIDO        | id=INC-001 | t=    0 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase3.main() | detalle=INC-001 - ABIERTA

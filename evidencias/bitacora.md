@@ -20,3 +20,13 @@
 - Paso 2.2: con `doOnCancel` antes de `take(1)` se imprime "cancelación observada"; después de `take(1)` no, porque aguas abajo de take solo llega onComplete.
 - take(3): predije que no habría cancelación, pero SÍ apareció "cancelación observada con take(3)". Al revisar `FluxTake`, cuando recibe el n-ésimo dato cancela la fuente y emite onComplete por su cuenta, sin esperar el onComplete de la fuente. Con `take(4)` (más que los 3 elementos) la fuente completa sola: no hay cancelación y se imprime "la fuente completó sola".
 - Problema: `-Dexec.mainClass=...Demostracion` ejecutaba `App`, porque el `<mainClass>` fijo del POM tiene prioridad sobre la propiedad. Lo resolví declarando `exec.mainClass` en `<properties>` y usando `${exec.mainClass}` en la configuración. Además agregué `.mvn/jvm.config` con `-Dstdout.encoding=UTF-8` porque las tildes salían corruptas.
+
+## Fase 3. Modelo y traza (2026-12-08 17:59)
+
+- Qué hice: enum `EstadoIncidencia`, record `Incidencia` con validación de id y estado (`Objects.requireNonNull`) y `resumen()` que devuelve `id + " - " + estado`. Completé `Traza.registrar` con tiempo relativo según el `Scheduler`, nombre del hilo, `String.formatted` y `CopyOnWriteArrayList`.
+- Esperaba: `INC-002 - EN_PROCESO`, rechazo de id/estado nulos y dos líneas con las mismas columnas y t creciente.
+- Ocurrió (main temporal `PruebaFase3`, salida en `main-fase3.txt`):
+  - `escenario=PRUEBA | evento=SUSCRIPCION         | id=-       | t=    0 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase3.main()`
+  - `escenario=PRUEBA | evento=DATO_EMITIDO        | id=INC-001 | t=    3 ms | hilo=ec.edu.espe.pa.reactivo.PruebaFase3.main() | detalle=INC-001 - ABIERTA`
+- Decisión: rellené evento (19), id (7) y t (5) con ancho fijo para que las columnas queden alineadas al comparar trazas. El reloj es el `Scheduler` y no `System.currentTimeMillis()`, para que en las pruebas con tiempo virtual t avance con `thenAwait`.
+- Eliminé el main temporal al terminar.
